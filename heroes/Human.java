@@ -4,7 +4,7 @@ import enums.Emotion;
 import interfaces.Observer;
 import items.Atmosphere;
 
-public abstract class Human implements Observer {
+public class Human implements Observer {
     protected String name;
     protected int age;
     protected Emotion emotion = Emotion.NEUTRAL;
