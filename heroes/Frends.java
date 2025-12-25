@@ -9,7 +9,7 @@ public class Frends {
     private ArrayList<Human> humans = new ArrayList<Human>();
     private Atmosphere atmosphere;
     public Frends(Atmosphere atmosphere) {
-        //this.atmosphere = atmosphere;
+        this.atmosphere = atmosphere;
     }
     public Atmosphere getAtmosphere() {
         return atmosphere;

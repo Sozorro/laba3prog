@@ -14,6 +14,9 @@ public abstract class Human implements Observer {
         this.atmosphere = atmosphere;
         this.name = name;
         this.age = age;
+        if(atmosphere != null) {
+            atmosphere.addHuman(this);
+        }
     }
     @Override
     public void updateEmotion(Emotion emotion) {
@@ -37,6 +40,6 @@ public abstract class Human implements Observer {
     }
     @Override
     public String toString() {
-        return String.format("Human { %n name = %s, age = %d} %n", name, age);
+        return String.format("Human {name = \"%s\", age = %d}", name, age);
     }
 }

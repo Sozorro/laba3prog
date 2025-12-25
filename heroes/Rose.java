@@ -11,6 +11,9 @@ public class Rose extends EatSheep implements SoundLivingCreatures{
     public Rose(Atmosphere atmosphere, Color color) {
         super(atmosphere);
         this.color = color;
+        if(atmosphere != null) {
+            atmosphere.addRose(this);
+        }
     }
     
     @Override
@@ -21,4 +24,9 @@ public class Rose extends EatSheep implements SoundLivingCreatures{
     public void makeSound(Sound sound) {
         System.out.println("Ещё не готово, зайдите позже");
     }
+    @Override
+    public String toString() {
+        return String.format("Color rose: \"%s\"", color);
+    }
+    
 }

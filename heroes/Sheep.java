@@ -22,6 +22,9 @@ public class Sheep  implements SoundLivingCreatures{
         }
         this.atmosphere = atmosphere;
         this.name = name;
+        if(atmosphere != null) {
+            atmosphere.addSheep(this);
+        }
     }
 
     @Override

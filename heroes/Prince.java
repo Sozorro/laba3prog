@@ -8,6 +8,9 @@ import items.Atmosphere;
 public class Prince extends WardenSheepAndRose  implements SoundLivingCreatures {
     public Prince(Atmosphere atmosphere, String name, int age) {
         super(atmosphere, name, age);
+        if(atmosphere != null) {
+            atmosphere.addPrince(this);
+        }
     }
     @Override
     public void say(String s) {
