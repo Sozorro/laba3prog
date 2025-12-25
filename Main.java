@@ -12,7 +12,7 @@ public class Main {
       Storyteller storyteller = Storyteller.getStoryteller("Bob");
       Prince prince = new Prince(atmosphere, "mini", 18);
       Prince prince2 = new Prince(atmosphere, "ge", 18);
-      Sheep sheep = new Sheep(atmosphere, "Dolly");
+      Sheep sheep = new Sheep(atmosphere, "");
       Rose rose = new Rose(atmosphere, Color.RED);
       new Rose(atmosphere, Color.RED);
       prince.seeSheep(sheep, prince);

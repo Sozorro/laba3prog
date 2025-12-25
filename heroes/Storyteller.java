@@ -4,6 +4,7 @@ import java.util.Random;
 
 import enums.Color;
 import enums.Emotion;
+import except.WrongObject;
 import items.Belt;
 import items.Muzzle;
 
@@ -11,7 +12,7 @@ public class Storyteller extends Human {
     private static Storyteller storyteller;
 
     private Storyteller(String name) {
-        super(null, name, 0);
+        super(null, name, 10000);
     }
     @Override
     public void say(String s) {
@@ -29,10 +30,12 @@ public class Storyteller extends Human {
         }
     }
     public Muzzle paintBelt(Muzzle muzzle, Color color) {
+        if (color == null) throw new WrongObject("Цвет не может быть null");
         muzzle = muzzle.setBelt(new Belt(color));
         return muzzle;
     }
     public Muzzle paintMuzzle(Color color) {
+        if (color == null) throw new WrongObject("Цвет не может быть null");
         if (this.emotion == Emotion.CRY) {
             System.out.println("Я плакал, поэтому слёзы заливали тетрадь и размывали рисунок");
             return null;

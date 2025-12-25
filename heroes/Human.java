@@ -2,6 +2,8 @@ package heroes;
 
 import enums.Emotion;
 import enums.Sound;
+import except.WrongObject;
+import except.WrongString;
 import interfaces.Observer;
 import interfaces.SoundLivingCreatures;
 import items.Atmosphere;
@@ -13,6 +15,7 @@ public class Human implements Observer, SoundLivingCreatures {
     protected Atmosphere atmosphere;
     
     public Human(Atmosphere atmosphere, String name, int age) {
+        if (name == "" || age <= 0) throw new WrongString();
         this.atmosphere = atmosphere;
         this.name = name;
         this.age = age;
@@ -23,9 +26,11 @@ public class Human implements Observer, SoundLivingCreatures {
     
     @Override
     public void updateEmotion(Emotion emotion) {
+        if (emotion == null) throw new WrongObject();
         this.emotion = emotion;
     }
     public int addAge(int n) {
+        if (n <= 0) throw new WrongString();
         age += n;
         return age;
     }
@@ -43,10 +48,12 @@ public class Human implements Observer, SoundLivingCreatures {
     }
     @Override
     public void say(String s) {
+        if (s.length() == 0) throw new WrongString();
         System.out.printf("%s: \"%s\"", name, s);
     }
     @Override
     public void makeSound(Sound sound) {
+        if (sound == null) throw new WrongObject();
         System.out.println(sound.toString());
         
     }

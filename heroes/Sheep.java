@@ -4,7 +4,7 @@ import java.util.ArrayList;
 
 import items.Atmosphere;
 import enums.Sound;
-import except.NullArgument;
+import except.WrongString;
 import interfaces.SoundLivingCreatures;
 import items.EatSheep;
 import items.Muzzle;
@@ -18,7 +18,7 @@ public class Sheep implements SoundLivingCreatures{
 
     public Sheep(Atmosphere atmosphere, String name) {
         if (name == "") {
-            throw new NullArgument("Недопустимое имя для Sheep");
+            throw new WrongString("Недопустимое имя для Sheep");
         }
         this.atmosphere = atmosphere;
         this.name = name;
@@ -32,10 +32,10 @@ public class Sheep implements SoundLivingCreatures{
         for(String word : s.split(" ")) System.out.print("б" + "е".repeat(word.length()) + " ");
         System.out.println();
     }
-    @Override
+    @Override 
     public void makeSound(Sound sound) {
         if (sound == null) {
-            throw new NullArgument("Недопустимый звук озвучивания");
+            throw new WrongString("Недопустимый звук озвучивания");
         }
         System.out.println("Овца издаёт звук: " + sound.name());
     }
@@ -57,7 +57,7 @@ public class Sheep implements SoundLivingCreatures{
     }
     public Sound eat(EatSheep food) {
         if (food == null) {
-            throw new NullArgument("Передано null в место еды, попробуйте другой объект");
+            throw new WrongString("Передано null в место еды, попробуйте другой объект");
         }
         if (food instanceof Rose && watcher.size() != 0) {
             for(int i = 0; i < watcher.size(); ++i) {
