@@ -8,8 +8,8 @@ import records.*;
 
 public class Atmosphere {
     private int time = 0;
-    private Star stars = Star.getStar(this, false);
-    private Sun sun = Sun.getSun(this, true);
+    private final Star stars = Star.getStar(this, false);
+    private final Sun sun = Sun.getSun(this, true);
     private ArrayList<Human> humans = new ArrayList<>();
     private ArrayList<Prince> princes = new ArrayList<>();
     private ArrayList<Sheep> sheeps = new ArrayList<>();

@@ -1,9 +1,8 @@
 package items;
-
 import enums.Color;
 
 public class Belt {
-    private Color color;
+    protected Color color;
     public Belt(Color color) {
         this.color = color;
     }

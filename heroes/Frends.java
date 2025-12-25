@@ -11,6 +11,12 @@ public class Frends {
     public Frends(Atmosphere atmosphere) {
         this.atmosphere = atmosphere;
     }
+    public Frends(Atmosphere atmosphere, Human... frends) {
+        this.atmosphere = atmosphere;
+        for(int i = 0; i < frends.length; ++i) {
+            this.humans.add(frends[i]);
+        }
+    }
     public Atmosphere getAtmosphere() {
         return atmosphere;
     }

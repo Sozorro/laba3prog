@@ -1,11 +1,8 @@
 package items;
 
 public class EatSheep {
+    protected Atmosphere atmosphere;
     private boolean armor = false;
-    private Atmosphere atmosphere;
-    public EatSheep(Atmosphere atmosphere) {
-        this.atmosphere = atmosphere;
-    }
     public void setArmor() {
         armor = true;
     }

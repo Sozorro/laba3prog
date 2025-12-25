@@ -3,8 +3,8 @@ package items;
 import enums.Color;
 
 public class Muzzle {
-    private Belt belt = null;
-    private Color color;
+    protected Belt belt = null;
+    protected Color color;
     public Muzzle(Color color) {
         this.color = color;
     }

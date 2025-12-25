@@ -9,12 +9,12 @@ import interfaces.SoundLivingCreatures;
 import items.EatSheep;
 import items.Muzzle;
 
-public class Sheep  implements SoundLivingCreatures{
-    private Atmosphere atmosphere;
+public class Sheep implements SoundLivingCreatures{
+    protected Atmosphere atmosphere;
+    protected ArrayList<WardenSheepAndRose> watcher = new ArrayList<>();
+    protected Sound nowSound = Sound.NEUTRAL;
+    protected final String name;
     private Muzzle muzzle = null;
-    private ArrayList<WardenSheepAndRose> watcher = new ArrayList<>();
-    private Sound nowSound = Sound.NEUTRAL;
-    private String name;
 
     public Sheep(Atmosphere atmosphere, String name) {
         if (name == "") {
@@ -29,10 +29,8 @@ public class Sheep  implements SoundLivingCreatures{
 
     @Override
     public void say(String s) {
-        if (s == "") {
-            throw new NullArgument("Недопустимое имя озвучивания");
-        }
-        System.out.println("бееееее");
+        for(String word : s.split(" ")) System.out.print("б" + "е".repeat(word.length()) + " ");
+        System.out.println();
     }
     @Override
     public void makeSound(Sound sound) {

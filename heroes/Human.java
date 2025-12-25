@@ -1,11 +1,13 @@
 package heroes;
 
 import enums.Emotion;
+import enums.Sound;
 import interfaces.Observer;
+import interfaces.SoundLivingCreatures;
 import items.Atmosphere;
 
-public class Human implements Observer {
-    protected String name;
+public class Human implements Observer, SoundLivingCreatures {
+    protected final String name;
     protected int age;
     protected Emotion emotion = Emotion.NEUTRAL;
     protected Atmosphere atmosphere;
@@ -18,6 +20,7 @@ public class Human implements Observer {
             atmosphere.addHuman(this);
         }
     }
+    
     @Override
     public void updateEmotion(Emotion emotion) {
         this.emotion = emotion;
@@ -37,6 +40,15 @@ public class Human implements Observer {
     }
     public Emotion getEmotion() {
         return emotion;
+    }
+    @Override
+    public void say(String s) {
+        System.out.printf("%s: \"%s\"", name, s);
+    }
+    @Override
+    public void makeSound(Sound sound) {
+        System.out.println(sound.toString());
+        
     }
     @Override
     public String toString() {

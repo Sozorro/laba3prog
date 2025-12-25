@@ -1,19 +1,13 @@
 package heroes;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.util.Random;
-import java.util.stream.Stream;
 
 import enums.Color;
 import enums.Emotion;
-import enums.Sound;
-import interfaces.SoundLivingCreatures;
 import items.Belt;
 import items.Muzzle;
 
-public class Storyteller extends Human implements SoundLivingCreatures {
+public class Storyteller extends Human {
     private static Storyteller storyteller;
 
     private Storyteller(String name) {
@@ -21,23 +15,7 @@ public class Storyteller extends Human implements SoundLivingCreatures {
     }
     @Override
     public void say(String s) {
-        System.out.println(s);
-    }
-    @Override
-    public void makeSound(Sound sound) {
-        if(sound == Sound.SCREAM) {
-            System.out.println("ААААААА");
-        }
-    /*
-    SCREAM, //крик
-    VIBRATION,
-    BELS, //колокола/бубенцы
-    NEUTRAL,
-    LAUGH, //смех
-    CRY, //плач
-    AGGRESSION,
-    SLURPING //чавканье
-    */
+        System.out.printf("-\"%s\"%n",s);
     }
 
     public static Storyteller getStoryteller(String name) {

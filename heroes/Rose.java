@@ -7,10 +7,11 @@ import items.Atmosphere;
 import items.EatSheep;
 
 public class Rose extends EatSheep implements SoundLivingCreatures{
-    private Color color;
+    protected Color color;
     public Rose(Atmosphere atmosphere, Color color) {
-        super(atmosphere);
+        super();
         this.color = color;
+        this.atmosphere = atmosphere;
         if(atmosphere != null) {
             atmosphere.addRose(this);
         }
@@ -18,7 +19,7 @@ public class Rose extends EatSheep implements SoundLivingCreatures{
     
     @Override
     public void say(String s) {
-        System.out.println("Ещё не готово, зайдите позже");
+        System.out.printf("%s rose: \"%s\"%n", color, s);
     }
     @Override
     public void makeSound(Sound sound) {

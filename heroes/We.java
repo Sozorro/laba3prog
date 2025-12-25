@@ -1,9 +1,6 @@
 package heroes;
 
-import enums.Sound;
-import interfaces.SoundLivingCreatures;
-
-public class We extends Human implements SoundLivingCreatures {
+public class We extends Human {
     private static We we;
 
     private We(String name) {
@@ -20,15 +17,6 @@ public class We extends Human implements SoundLivingCreatures {
         }
     }
     public void ask(Prince prince, Sheep sheep, Rose rosa) {
-        System.out.println("Ещё не готово, зайдите позже");
-    }
-
-    @Override
-    public void say(String s) {
-        System.out.println("Ещё не готово, зайдите позже");
-    }
-    @Override
-    public void makeSound(Sound sound) {
         System.out.println("Ещё не готово, зайдите позже");
     }
 }
