@@ -13,4 +13,9 @@ public class Belt {
     public Color getColour() {
         return color;
     }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        return false;
+    }
 }

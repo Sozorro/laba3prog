@@ -90,4 +90,11 @@ public class Sheep implements SoundLivingCreatures{
     public String getName() {
         return name;
     }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Sheep) || o == null) return false;
+        Sheep t = (Sheep) o;
+        return atmosphere == t.atmosphere && name == t.getName();
+    }
 }

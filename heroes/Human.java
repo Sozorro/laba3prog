@@ -61,4 +61,15 @@ public class Human implements Observer, SoundLivingCreatures {
     public String toString() {
         return String.format("Human {name = \"%s\", age = %d}", name, age);
     }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Human) || o == null) return false;
+        Human t = (Human) o;
+        return atmosphere == t.atmosphere && name == t.getName() && age == t.getAge();
+    }
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
 }
