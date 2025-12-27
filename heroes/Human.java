@@ -70,6 +70,7 @@ public class Human implements Observer, SoundLivingCreatures {
     }
     @Override
     public int hashCode() {
-        return super.hashCode();
+        int r = name.hashCode() + atmosphere.hashCode();
+        return r;
     }
 }
